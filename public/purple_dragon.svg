@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="200" height="200">
+  <defs>
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <path id="dragonBallZPath4" d="M150,150 m-95,0 a95,95 0 1,1 190,0 a95,95 0 1,1 -190,0" fill="none" />
+  </defs>
+
+  <style>
+    /* Rotate text around center */
+    @keyframes orbitText {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Pulsing glow effect */
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px #cc00ff); }
+      50% { filter: drop-shadow(0 0 16px #cc00ff); }
+    }
+
+    /* Subtle heartbeat scaling */
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(150px,150px) scale(1); }
+      50% { transform: translate(150px,150px) scale(1.08); }
+    }
+
+    /* Small particle rotation / flicker */
+    @keyframes particleMove {
+      0% { transform: rotate(0deg) translateX(0); opacity: 0.8; }
+      50% { transform: rotate(360deg) translateX(5px); opacity: 1; }
+      100% { transform: rotate(720deg) translateX(0); opacity: 0.8; }
+    }
+
+    .text-rotate {
+      transform-origin: 150px 150px;
+      animation: orbitText 12s linear infinite, pulseGlow 2s infinite ease-in-out;
+    }
+
+    .central-symbol {
+      animation: pulseGlow 2s infinite ease-in-out, heartbeat 2s infinite ease-in-out;
+      transform-origin: center center;
+    }
+
+    .particles {
+      animation: particleMove 1.5s infinite ease-in-out;
+      transform-origin: 150px 150px;
+      fill: #cc66ff;
+      opacity: 0.7;
+    }
+  </style>
+
+  <!-- Orbiting Text -->
+  <g class="text-rotate">
+    <text font-family="Orbitron" font-size="12" fill="#cc00ff" letter-spacing="2">
+      <textPath href="#dragonBallZPath4" startOffset="0%">
+        DRAGON BALL Z • DRAGON BALL Z • DRAGON BALL Z • DRAGON BALL Z •
+      </textPath>
+    </text>
+  </g>
+
+  <!-- Central Symbol -->
+  <g class="central-symbol" stroke="#9900cc" stroke-width="4" fill="none" transform="translate(150,150)">
+    <circle cx="0" cy="0" r="42" />
+    <polygon points="-18,-12 -9,-12 0,-24 9,-12 18,-12 9,0 18,12 9,12 0,24 -9,12 -18,12 -9,0" fill="#9900cc" stroke="#fff" stroke-width="2" />
+    <path d="M-55,0 C-25,-55,25,-55,55,0 C25,55,-25,55,-55,0Z" stroke="#cc99ff" stroke-width="2" fill="none" />
+  </g>
+
+  <!-- Energy Aura Particles -->
+  <g>
+    <circle class="particles" cx="150" cy="90" r="2"/>
+    <circle class="particles" cx="200" cy="150" r="3"/>
+    <circle class="particles" cx="100" cy="150" r="2.5"/>
+    <circle class="particles" cx="150" cy="210" r="2"/>
+    <circle class="particles" cx="180" cy="120" r="1.5"/>
+    <circle class="particles" cx="120" cy="180" r="2"/>
+  </g>
+</svg>

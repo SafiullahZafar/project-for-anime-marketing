@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="200" height="200">
+  <defs>
+    <path id="orbitPath" d="M150,150 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" fill="none"/>
+  </defs>
+
+  <style>
+    @keyframes orbitText {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulseGlow {
+      0%,100% { filter: drop-shadow(0 0 6px #00ff55) drop-shadow(0 0 8px #00ffaa); }
+      50%     { filter: drop-shadow(0 0 18px #55ff99) drop-shadow(0 0 22px #aaffcc); }
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: translate(150px,150px) scale(1);}
+      50%     { transform: translate(150px,150px) scale(1.08);}
+    }
+    @keyframes sparkFly {
+      0%   { transform: translate(0,0) scale(var(--s)); opacity:1;}
+      100% { transform: translate(var(--dx),var(--dy)) scale(0.1); opacity:0;}
+    }
+
+    .orbit { transform-origin:150px 150px;
+             animation:orbitText 12s linear infinite,pulseGlow 2s ease-in-out infinite;}
+    .symbol { animation:pulseGlow 2s ease-in-out infinite,heartbeat 2.2s ease-in-out infinite;}
+    .spark  { fill:#88ff99; animation:sparkFly 1.3s linear infinite;}
+  </style>
+
+  <!-- Orbiting Text -->
+  <g class="orbit">
+    <text font-family="Orbitron" font-size="13" fill="#00ff55" letter-spacing="2">
+      <textPath href="#orbitPath">
+        GREEN ENERGY • GK POWER • GREEN ENERGY • GK POWER •
+      </textPath>
+    </text>
+  </g>
+
+  <!-- Interlocked GK Symbol -->
+  <g class="symbol" transform="translate(150,150)">
+    <!-- G -->
+    <path d="M-45,-40 H-5 Q30,-40 30,0 Q30,40 -5,40 H-45 Q-65,0 -45,-40 Z M-10,10 H20" 
+          fill="none" stroke="#00ff55" stroke-width="5"/>
+    <!-- K (cuts opposite) -->
+    <path d="M10,-40 V40 M10,0 L45,-40 M10,0 L45,40" 
+          fill="none" stroke="#aaffcc" stroke-width="5"/>
+    <circle r="55" stroke="#55ff99" stroke-width="2" fill="none" opacity="0.6"/>
+    <circle r="4" fill="#99ffcc"/>
+  </g>
+
+  <!-- Sparks -->
+  <g>
+    <circle class="spark" style="--dx:40px; --dy:-30px; --s:1.2; animation-delay:0s;" cx="150" cy="150" r="2"/>
+    <circle class="spark" style="--dx:-35px; --dy:25px; --s:0.8; animation-delay:0.2s;" cx="150" cy="150" r="1.5"/>
+    <circle class="spark" style="--dx:30px; --dy:45px; --s:1.1; animation-delay:0.4s;" cx="150" cy="150" r="1.5"/>
+    <circle class="spark" style="--dx:-40px; --dy:-35px; --s:1.0; animation-delay:0.6s;" cx="150" cy="150" r="2"/>
+    <circle class="spark" style="--dx:0; --dy:50px; --s:1.3; animation-delay:0.8s;" cx="150" cy="150" r="2"/>
+    <circle class="spark" style="--dx:0; --dy:-50px; --s:0.9; animation-delay:1.0s;" cx="150" cy="150" r="2"/>
+    <circle class="spark" style="--dx:25px; --dy:-40px; --s:1.1; animation-delay:1.2s;" cx="150" cy="150" r="2"/>
+    <circle class="spark" style="--dx:-25px; --dy:40px; --s:0.9; animation-delay:1.4s;" cx="150" cy="150" r="1.5"/>
+  </g>
+</svg>
